@@ -1,0 +1,37 @@
+{% extends 'product/base.html' %}
+
+{% block title %}ยืนยันการลบ{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle"></i> ยืนยันการลบสินค้า</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">คุณต้องการลบสินค้านี้ใช่หรือไม่?</p>
+                <table class="table table-bordered table-sm">
+                    <tr><th>รหัสสินค้า</th><td>{{ product.pro_id }}</td></tr>
+                    <tr><th>ชื่อสินค้า</th><td>{{ product.pro_name }}</td></tr>
+                    <tr><th>ประเภท</th><td>{{ product.pro_type }}</td></tr>
+                    <tr><th>ราคา</th><td>{{ product.pro_price }} บาท</td></tr>
+                    <tr><th>จำนวน</th><td>{{ product.pro_quantity }}</td></tr>
+                    <tr><th>วันที่รับเข้า</th><td>{{ product.pro_date }}</td></tr>
+                </table>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> ยืนยันลบ
+                        </button>
+                        <a href="{% url 'product_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> ยกเลิก
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

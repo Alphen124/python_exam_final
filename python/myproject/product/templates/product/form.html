@@ -1,0 +1,43 @@
+{% extends 'product/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h2 class="text-center">{{ title }}</h2>
+
+<form method="post" style="max-width: 500px;">
+    {% csrf_token %}
+    <div class="form-group mb-2">
+        <label>รหัสสินค้า</label>
+        {{ form.pro_id }}
+        {% if form.pro_id.errors %}<div class="text-danger small">{{ form.pro_id.errors }}</div>{% endif %}
+    </div>
+    <div class="form-group mb-2">
+        <label>ชื่อสินค้า</label>
+        {{ form.pro_name }}
+        {% if form.pro_name.errors %}<div class="text-danger small">{{ form.pro_name.errors }}</div>{% endif %}
+    </div>
+    <div class="form-group mb-2">
+        <label>ประเภทสินค้า (CPU หรือ RAM)</label>
+        {{ form.pro_type }}
+        {% if form.pro_type.errors %}<div class="text-danger small">{{ form.pro_type.errors }}</div>{% endif %}
+    </div>
+    <div class="form-group mb-2">
+        <label>ราคาสินค้า</label>
+        {{ form.pro_price }}
+        {% if form.pro_price.errors %}<div class="text-danger small">{{ form.pro_price.errors }}</div>{% endif %}
+    </div>
+    <div class="form-group mb-2">
+        <label>จำนวนสินค้าที่รับเข้า</label>
+        {{ form.pro_quantity }}
+        {% if form.pro_quantity.errors %}<div class="text-danger small">{{ form.pro_quantity.errors }}</div>{% endif %}
+    </div>
+    <div class="form-group mb-3">
+        <label>วันที่รับสินค้าเข้า</label>
+        {{ form.pro_date }}
+        {% if form.pro_date.errors %}<div class="text-danger small">{{ form.pro_date.errors }}</div>{% endif %}
+    </div>
+    <input type="submit" value="บันทึกข้อมูล" class="btn btn-success">
+    <a href="{% url 'product_list' %}" class="btn btn-secondary">ยกเลิก</a>
+</form>
+{% endblock %}

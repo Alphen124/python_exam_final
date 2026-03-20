@@ -1,0 +1,63 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}เพิ่มข้อมูลนักศึกษา{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-person-plus-fill"></i> เพิ่มข้อมูลนักศึกษา</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="stdid" class="form-label fw-semibold">รหัสนักศึกษา</label>
+                        <input type="text" id="stdid" name="stdid"
+                               class="form-control {% if errors.stdid %}is-invalid{% endif %}"
+                               value="{{ stdid|default:'' }}"
+                               placeholder="เช่น 6501001">
+                        {% if errors.stdid %}
+                            <div class="invalid-feedback">{{ errors.stdid }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">ชื่อ-นามสกุล</label>
+                        <input type="text" id="name" name="name"
+                               class="form-control {% if errors.name %}is-invalid{% endif %}"
+                               value="{{ name|default:'' }}"
+                               placeholder="เช่น สมชาย ใจดี">
+                        {% if errors.name %}
+                            <div class="invalid-feedback">{{ errors.name }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="score" class="form-label fw-semibold">คะแนน (0-100)</label>
+                        <input type="number" id="score" name="score"
+                               class="form-control {% if errors.score %}is-invalid{% endif %}"
+                               value="{{ score|default:'' }}"
+                               min="0" max="100"
+                               placeholder="เช่น 85">
+                        {% if errors.score %}
+                            <div class="invalid-feedback">{{ errors.score }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save-fill"></i> บันทึกข้อมูล
+                        </button>
+                        <a href="{% url 'display' %}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> ยกเลิก
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

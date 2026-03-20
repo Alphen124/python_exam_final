@@ -1,0 +1,42 @@
+{% extends 'myapp/base.html' %}
+
+{% block title %}เกี่ยวกับเรา{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle-fill"></i> เกี่ยวกับเรา</h5>
+            </div>
+            <div class="card-body">
+                <h4 class="card-title">ระบบจัดการข้อมูลนักศึกษา</h4>
+                <p class="card-text">
+                    ระบบนี้พัฒนาด้วย <strong>Python Django</strong> เพื่อจัดการข้อมูลนักศึกษา
+                    รองรับการเพิ่ม แก้ไข และลบข้อมูลได้อย่างสะดวก
+                </p>
+                <hr>
+                <h6>เทคโนโลยีที่ใช้</h6>
+                <ul>
+                    <li>Python 3.x</li>
+                    <li>Django Framework</li>
+                    <li>Bootstrap 5.3</li>
+                    <li>SQLite Database</li>
+                    <li>Hosted on PythonAnywhere</li>
+                </ul>
+                <hr>
+                <h6>ฟีเจอร์หลัก</h6>
+                <ul>
+                    <li>แสดงรายชื่อนักศึกษาทั้งหมด</li>
+                    <li>เพิ่มข้อมูลนักศึกษาใหม่</li>
+                    <li>แก้ไขข้อมูลนักศึกษา</li>
+                    <li>ลบข้อมูลนักศึกษา</li>
+                </ul>
+                <a href="{% url 'display' %}" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> กลับหน้าหลัก
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

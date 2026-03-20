@@ -1,0 +1,66 @@
+{% extends 'product/base.html' %}
+
+{% block title %}รายการสินค้า{% endblock %}
+
+{% block content %}
+<h2 class="text-center">รายการสินค้า</h2>
+
+<form method="get" class="mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label>{{ form.pro_type.label }}</label>
+            {{ form.pro_type }}
+        </div>
+        <div class="col-md-3">
+            <label>{{ form.pro_date.label }}</label>
+            {{ form.pro_date }}
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">ค้นหา</button>
+            <a href="{% url 'product_list' %}" class="btn btn-secondary">ล้างค่า</a>
+        </div>
+    </div>
+</form>
+
+<a href="{% url 'product_add' %}" class="btn btn-success mb-2">+ เพิ่มสินค้า</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>รหัสสินค้า</th>
+            <th>ชื่อสินค้า</th>
+            <th>ประเภท</th>
+            <th>ราคา (บาท)</th>
+            <th>จำนวน</th>
+            <th>วันที่รับเข้า</th>
+            <th>จัดการ</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ product.pro_id }}</td>
+            <td>{{ product.pro_name }}</td>
+            <td>{{ product.pro_type }}</td>
+            <td>{{ product.pro_price }}</td>
+            <td>{{ product.pro_quantity }}</td>
+            <td>{{ product.pro_date }}</td>
+            <td>
+                <a href="{% url 'product_edit' product.pk %}" class="btn btn-warning btn-sm">แก้ไข</a>
+                <form method="post" action="{% url 'product_delete' product.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm"
+                        onclick="return confirm('คุณต้องการลบ {{ product.pro_name }} ใช่หรือไม่?')">
+                        ลบ
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center">ไม่พบข้อมูลสินค้า</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
